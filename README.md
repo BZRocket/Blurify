@@ -7,7 +7,7 @@ A tiny macOS app that does one thing: open a photo, drag rectangles over anythin
 - Exports in the **same format** as the original wherever macOS can write it
 - Blur strength adjustable in Settings
 
-## Using it
+## Using Blurify
 
 1. Open a photo with **⌘O**, drag it onto the window, or right-click an image in Finder and choose **Open With → Blurify**.
 2. Click and drag over the photo. Each rectangle is blurred right away.
