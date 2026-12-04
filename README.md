@@ -44,73 +44,12 @@ Other things worth knowing:
 ## Requirements
 
 - macOS 14 (Sonoma) or later
-- To build: Xcode 16 or later
-
-## Building from source
-
-1. Clone the repo and create the Xcode project at the repo root if it isn't there yet: **File → New → Project → macOS → App**, product name `Blurify`, interface **SwiftUI**, language **Swift**. Delete the template's `ContentView.swift` and app file, then add the files in `Blurify/` to the target.
-2. **Deployment target:** macOS 14.0.
-3. **Signing & Capabilities → App Sandbox:** if the sandbox is enabled, set **User Selected File** to **Read/Write**. (Without it, Overwrite and Save As fail.)
-4. **Build Settings:**
-   - **Architectures:** Standard Architectures (Apple Silicon, Intel).
-   - **Build Active Architecture Only:** No for Release.
-5. **Open With support:** select the target, go to the **Info** tab, and add a Document Type:
-   - **Name:** Image
-   - **Types:** `public.image`
-   - **Role:** Editor
-   - **Handler rank:** Alternate (so Blurify appears in Open With without taking over Preview's default)
-
-   Equivalent raw Info.plist entry:
-
-   ```xml
-   <key>CFBundleDocumentTypes</key>
-   <array>
-     <dict>
-       <key>CFBundleTypeName</key>
-       <string>Image</string>
-       <key>CFBundleTypeRole</key>
-       <string>Editor</string>
-       <key>LSHandlerRank</key>
-       <string>Alternate</string>
-       <key>LSItemContentTypes</key>
-       <array>
-         <string>public.image</string>
-       </array>
-     </dict>
-   </array>
-   ```
-6. Build and run (⌘R). To confirm a Release build is universal:
-
-   ```sh
-   lipo -archs Blurify.app/Contents/MacOS/Blurify
-   # x86_64 arm64
-   ```
-
-### Open With doesn't list Blurify?
-
-Move the built app into `/Applications` and launch it once. Finder registers apps when it first sees them, and it can take a moment. Running `killall Finder` afterwards also helps.
-
-## Project layout
-
-```
-Blurify.xcodeproj
-Blurify/
-  BlurifyApp.swift     App entry point, menu commands, Open With handling
-  ContentView.swift    Main window, toolbar, and the drag-to-draw canvas
-  PhotoDocument.swift  Loading, rectangles, export/overwrite logic
-  BlurRenderer.swift   Core Image blur applied to the rectangles
-  SettingsView.swift   Settings window
-```
-
-## Distributing
-
-An unsigned build will trigger Gatekeeper warnings for anyone who downloads it. For public releases, sign with a Developer ID certificate and notarize the app (**Product → Archive → Distribute App → Direct Distribution**), or tell users to build from source.
 
 ## License
 
 Blurify is free software, released under the [GNU General Public License, version 3](LICENSE).
 
-Copyright (C) 2026 YOUR NAME
+Copyright (C) 2026 BZRocket
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
